@@ -4,14 +4,14 @@
 
 ## 1. Thông tin học viên
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Email:
-- Link repo bài nộp:
-- Ngày học Day17 theo lịch lớp:
-- Môi trường S1 và laptop S2:
-- Nguồn S1: số đo GPU của mình hoặc fixture dự phòng; ghi rõ lựa chọn và lý do.
+- Họ và tên: Mai Lê Bá Vương
+- MSSV: 2A202603872
+- Lớp: L3L4
+- Email: 26ai.vuongmlb@vinuni.edu.vn
+- Link repo bài nộp: https://github.com/bavuong2005/K5-L3L4-Track2-DAY17-MaiLeBaVuong-2A202603872-GPU-Platform
+- Ngày học Day17 theo lịch lớp: 
+- Môi trường S1 và laptop S2: Windows 10 (AMD64, 20 logical CPUs), Python 3.11.9, NVIDIA GeForce RTX 3060 Laptop GPU (6144 MiB, sm_86, Driver 595.79), PyTorch 2.6.0+cu124, CUDA 12.4, cuDNN 9.1.0
+- Nguồn S1: Số đo GPU thật trên máy cá nhân (RTX 3060 Laptop GPU).
 
 ## 2. Tóm tắt cách làm
 
