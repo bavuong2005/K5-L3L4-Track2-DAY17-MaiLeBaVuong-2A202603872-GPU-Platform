@@ -1,0 +1,37 @@
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: logix-gpu-l4-pool
+spec:
+  namespaceSelector: {}
+  cohort: logix-shared-gpu
+  resourceGroups:
+    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+      flavors:
+        - name: nvidia-l4
+          resources:
+            - name: "cpu"
+              nominalQuota: "32"
+            - name: "memory"
+              nominalQuota: "64Gi"
+            - name: "nvidia.com/gpu"
+              nominalQuota: 6
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: serving-prod-queue
+  namespace: logix-serving
+spec:
+  clusterQueue: logix-gpu-l4-pool
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: training-batch-queue
+  namespace: logix-training
+spec:
+  clusterQueue: logix-gpu-l4-pool

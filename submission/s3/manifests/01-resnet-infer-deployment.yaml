@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resnet-infer
+  namespace: logix-serving
+  labels:
+    app: resnet-infer
+    tier: gpu-serving
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: resnet-infer
+  template:
+    metadata:
+      labels:
+        app: resnet-infer
+        tier: gpu-serving
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: resnet-infer
+      containers:
+        - name: resnet-infer
+          image: registry.logix-vn.internal/ai/resnet18-parcel:fp16-v1
+          ports:
+            - name: grpc
+              containerPort: 8001
+            - name: http-health
+              containerPort: 8080
+          env:
+            - name: PRECISION
+              value: "fp16"
+            - name: MAX_BATCH_SIZE
+              value: "128"
+            - name: MAX_BATCH_WAIT_MS
+              value: "10"
+          resources:
+            requests:
+              cpu: "4"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: http-health
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http-health
+            initialDelaySeconds: 5
+            periodSeconds: 2
+            timeoutSeconds: 1
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http-health
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: resnet-infer
+  namespace: logix-serving
+spec:
+  selector:
+    app: resnet-infer
+  ports:
+    - name: grpc
+      port: 8001
+      targetPort: grpc
+    - name: http-health
+      port: 8080
+      targetPort: http-health
