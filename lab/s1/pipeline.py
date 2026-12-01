@@ -64,10 +64,12 @@ def infer_loader():
 
 
 def train_one_epoch(model, opt, loader, device) -> list[float]:
+    model.to(memory_format=torch.channels_last)
     model.train()
     losses = []
     for step, (x, y) in enumerate(loader):
-        x, y = x.to(device), y.to(device)
+        x = x.to(device, memory_format=torch.channels_last)
+        y = y.to(device)
         loss = F.cross_entropy(model(x), y)
         opt.zero_grad()
         loss.backward()
@@ -79,9 +81,9 @@ def train_one_epoch(model, opt, loader, device) -> list[float]:
 
 
 def prepare_for_inference(model, device):
-    return model.to(device).eval()
+    return model.to(device, memory_format=torch.channels_last).eval()
 
 
 @torch.no_grad()
 def infer_step(model, x):
-    return model(x)
+    return model(x.to(memory_format=torch.channels_last))
