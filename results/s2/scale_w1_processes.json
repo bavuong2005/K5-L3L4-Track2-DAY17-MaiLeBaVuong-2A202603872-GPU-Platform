@@ -1,0 +1,36 @@
+{
+  "w": "w1",
+  "mode": "processes",
+  "seconds": {
+    "1": 1.8446000999974785,
+    "2": 1.0928752999971039,
+    "4": 0.7960663000012573,
+    "8": 0.80683130000034
+  },
+  "time": 1796132711.527857,
+  "fingerprint": {
+    "python": "3.11.9",
+    "os": "Windows 10",
+    "machine": "AMD64",
+    "cpu_count": 20,
+    "node_hash": "dd9492da37bd",
+    "time": 1796132711.552021,
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "driver": "595.79",
+      "memory": "6144 MiB",
+      "uuid_hash": "819ae4b0dd2a"
+    },
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "torch_hip": null,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "capability": [
+      8,
+      6
+    ],
+    "cudnn": 90100,
+    "mps_available": false
+  }
+}
